@@ -1,220 +1,232 @@
-# Contributing to DeepTutor
+# Contributing to StudyMate
 
-Thank you for your interest in contributing to DeepTutor! We welcome developers of all skill levels to help build the next-generation intelligent learning companion.
-
-<p align="center">
-<a href="https://discord.gg/eRsjPgMU4t"><img src="https://img.shields.io/badge/Discord-Join_Community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>&nbsp;
-<a href="https://github.com/HKUDS/DeepTutor/issues/78"><img src="https://img.shields.io/badge/WeChat-Join_Group-07C160?style=for-the-badge&logo=wechat&logoColor=white" alt="WeChat"></a>&nbsp;
-<a href="./Communication.md"><img src="https://img.shields.io/badge/Feishu-Join_Group-00D4AA?style=for-the-badge&logo=feishu&logoColor=white" alt="Feishu"></a>
-</p>
-
----
+Thank you for your interest in contributing to StudyMate! This document provides guidelines and information for contributors.
 
 ## Table of Contents
 
-- [Maintainers](#maintainers)
-- [Branching Strategy](#branching-strategy)
-- [Quick Start for Contributors](#quick-start-for-contributors)
+- [Code of Conduct](#code-of-conduct)
+- [Getting Started](#getting-started)
 - [Development Setup](#development-setup)
-- [Code Quality & Security](#code-quality--security)
+- [Contributing Guidelines](#contributing-guidelines)
+- [Pull Request Process](#pull-request-process)
 - [Coding Standards](#coding-standards)
-- [Commit Message Format](#commit-message-format)
-- [Security Best Practices](#security-best-practices)
+- [Testing](#testing)
+- [Documentation](#documentation)
 
----
+## Code of Conduct
 
-## Maintainer
+We expect all contributors to follow our code of conduct:
+- Be respectful and inclusive
+- Use welcoming and inclusive language
+- Be collaborative
+- Focus on what is best for the community
+- Show empathy towards other contributors
 
-[@pancacake](https://github.com/pancacake) — Currently just me!
+## Getting Started
 
----
-
-## Branching Strategy
-
-We use a multi-branch model to keep development organized:
-
-| Branch | Purpose | Stability |
-|---|---|---|
-| `dev` | General development | May have bugs or breaking changes |
-| `multi-user` | Multi-user scenario development | Experimental, focused on multi-tenant features |
-
-> [!IMPORTANT]
-> Please do **not** submit PRs directly to `main`. All contributions should target `dev` or `multi-user`.
-
-### Which Branch Should I Target?
-
-**Target `dev`** if your PR includes:
-
-- New features or functionality
-- Refactoring that may affect existing behavior
-- Changes to APIs or configuration
-- General bug fixes
-
-**Target `multi-user`** if your PR includes:
-
-- Multi-user / multi-tenant related features
-- Session isolation, user management, or permission changes
-- Collaborative or shared workspace functionality
-
-> [!NOTE]
-> When in doubt, target `dev` — it is the default development branch.
-
----
-
-## Quick Start for Contributors
-
-1. **Fork & Clone** the repository.
-2. **Sync** with the target branch before starting:
-
-```bash
-git checkout dev && git pull origin dev
-```
-
-3. **Create** your feature branch from the target branch:
-
-```bash
-git checkout -b feature/your-feature-name
-```
-
-4. **Develop** your changes, following the coding standards below.
-5. **Validate** by running pre-commit checks:
-
-```bash
-pre-commit run --all-files
-```
-
-6. **Submit** your Pull Request to the correct target branch (not `main` unless it's a hotfix or docs-only change).
-
-> [!TIP]
-> Browse our [Issues](https://github.com/HKUDS/DeepTutor/issues) for tasks labeled `good first issue` to find a great starting point. Comment on the issue to let others know you're working on it.
-
----
+1. Fork the repository
+2. Clone your fork locally
+3. Set up the development environment
+4. Create a new branch for your feature or bug fix
+5. Make your changes
+6. Test your changes thoroughly
+7. Submit a pull request
 
 ## Development Setup
 
-<details>
-<summary><b>Setting Up Your Environment</b></summary>
+### Prerequisites
 
-**Step 1: Create a virtual environment**
+- Python 3.11 or higher
+- Node.js 18+
+- PostgreSQL (for database)
+- Redis (for caching)
+
+### Installation
 
 ```bash
+# Clone the repository
+git clone https://github.com/yourusername/studymate.git
+cd studymate
+
+# Create a virtual environment
 python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install dependencies
+pip install -e ".[dev]"
+
+# Install frontend dependencies
+cd web
+npm install
+cd ..
+
+# Set up environment variables
+cp .env.example .env
+# Edit .env with your configuration
+
+# Initialize the application
+studymate init
+
+# Start the development server
+studymate start
 ```
 
-**Step 2: Install dependencies**
+## Contributing Guidelines
 
-```bash
-pip install -e ".[all]"
+### Types of Contributions
+
+We welcome various types of contributions:
+
+1. **Bug Fixes**: Fix existing issues
+2. **New Features**: Add new functionality
+3. **Documentation**: Improve or add documentation
+4. **Tests**: Add or improve test coverage
+5. **Refactoring**: Improve code quality without changing functionality
+6. **Performance**: Optimize existing code
+
+### Finding Issues to Work On
+
+- Check the [Issue Tracker](https://github.com/yourusername/studymate/issues)
+- Look for issues labeled `good first issue` for beginners
+- Look for issues labeled `help wanted` for more experienced contributors
+
+### Creating Issues
+
+When creating new issues, please:
+- Use a clear and descriptive title
+- Provide a detailed description of the issue
+- Include steps to reproduce if applicable
+- Add relevant labels
+
+## Pull Request Process
+
+1. **Create a Feature Branch**
+   ```bash
+   git checkout -b feature/your-feature-name
+   ```
+
+2. **Make Your Changes**
+   - Follow coding standards
+   - Add tests for new functionality
+   - Update documentation as needed
+
+3. **Commit Your Changes**
+   ```bash
+   git commit -m "Add: Brief description of changes"
+   ```
+
+4. **Push to Your Fork**
+   ```bash
+   git push origin feature/your-feature-name
+   ```
+
+5. **Create a Pull Request**
+   - Provide a clear description of the changes
+   - Reference any related issues
+   - Ensure all tests pass
+   - Request review from maintainers
+
+### Commit Message Guidelines
+
+Use the following format:
+```
+Type: Brief description
+
+Detailed description (optional)
+
+Fixes #issue-number
 ```
 
-</details>
-
-<details>
-<summary><b>Setting Up Pre-commit (First Time Only)</b></summary>
-
-**Step 1: Install pre-commit**
-
-```bash
-pip install pre-commit
-# Or: conda install -c conda-forge pre-commit
-```
-
-**Step 2: Install Git hooks**
-
-```bash
-pre-commit install
-```
-
-**Step 3: Initialize the Secrets Baseline**
-
-If you encounter false-positive secrets (like API hash placeholders), update the baseline:
-
-```bash
-detect-secrets scan > .secrets.baseline
-```
-
-</details>
-
-### Common Commands
-
-| Task | Command |
-|---|---|
-| Check all files | `pre-commit run --all-files` |
-| Check quietly | `pre-commit run --all-files -q` |
-| Update tools | `pre-commit autoupdate` |
-| Emergency skip | `git commit --no-verify -m "message"` *(not recommended)* |
----
-
-## Code Quality & Security
-
-We use automated tools (configured via `pyproject.toml` and `.pre-commit-config.yaml`) to maintain high standards:
-
-| Tool | Purpose |
-|---|---|
-| **Ruff** | Python linting and formatting |
-| **Prettier** | Frontend & config file formatting |
-| **detect-secrets** | Hardcoded secret scanning |
-| **pip-audit** | Dependency vulnerability scanning |
-| **Bandit** | Security issue analysis |
-| **MyPy** | Static type checking |
-| **Interrogate** | Docstring coverage reporting |
-
-> [!IMPORTANT]
-> Local pre-commit hooks may only show warnings, but **CI will perform strict checks** and automatically reject PRs that fail.
-
----
+Types:
+- `Add`: New feature or functionality
+- `Fix`: Bug fix
+- `Update`: Enhancement to existing feature
+- `Remove`: Removing code or files
+- `Refactor`: Code refactoring
+- `Docs`: Documentation changes
+- `Test`: Adding or updating tests
+- `Chore`: Maintenance tasks
 
 ## Coding Standards
 
 ### Python
 
-- Use **type hints** for all function signatures.
-- Prefer **f-strings** for string formatting.
-- Follow **PEP 8** (enforced by Ruff).
-- Keep functions **small and focused** on a single responsibility.
+- Follow PEP 8 style guide
+- Use type hints where appropriate
+- Write docstrings for all public functions and classes
+- Keep functions focused and concise
+- Use meaningful variable and function names
 
-### Documentation
+### TypeScript/React
 
-- Every new module, class, and public function should have a **docstring** (Google Python Style Guide format).
-- Update `README.md` if your change introduces new features or configuration.
+- Follow the project's ESLint configuration
+- Use functional components with hooks
+- Write TypeScript types for props and state
+- Use meaningful component and variable names
+- Keep components small and focused
 
----
+### General
 
-## Commit Message Format
+- Write clean, readable code
+- Add comments for complex logic
+- Avoid magic numbers and strings
+- Use constants for configuration values
+- Handle errors gracefully
 
+## Testing
+
+### Running Tests
+
+```bash
+# Run Python tests
+pytest tests/
+
+# Run frontend tests
+cd web
+npm test
+
+# Run linting
+ruff check .
+npm run lint
 ```
-<type>: <short description>
 
-[optional body]
-```
+### Writing Tests
 
-| Type | Description |
-|---|---|
-| `feat` | A new feature (MINOR version bump) |
-| `fix` | A bug fix (PATCH version bump) |
-| `docs` | Documentation only changes |
-| `style` | Formatting, no logic changes |
-| `refactor` | Code restructuring, no new features or fixes |
-| `test` | Adding or correcting tests |
-| `chore` | Build process, tooling, or dependency updates |
+- Write unit tests for new functions
+- Write integration tests for new features
+- Aim for good test coverage
+- Test edge cases and error conditions
+- Use descriptive test names
+
+## Documentation
+
+### Types of Documentation
+
+1. **Code Documentation**: Docstrings and comments
+2. **API Documentation**: Endpoint descriptions and examples
+3. **User Guides**: How-to guides for users
+4. **Developer Guides**: Architecture and development documentation
+
+### Writing Documentation
+
+- Use clear and concise language
+- Provide examples where helpful
+- Keep documentation up-to-date
+- Use proper Markdown formatting
+- Include diagrams when helpful
+
+## Getting Help
+
+If you need help with contributing:
+- Check existing documentation
+- Search for similar issues
+- Ask in discussions
+- Contact maintainers
+
+## License
+
+By contributing to StudyMate, you agree that your contributions will be licensed under the MIT License.
 
 ---
 
-## Security Best Practices
-
-### File Uploads
-
-- **Size Limits**: General files capped at 100 MB; PDFs capped at 50 MB.
-- **Validation**: Multi-layer validation (extension + MIME type + content sanitization).
-- **Sanitization**: All filenames are sanitized to prevent path traversal.
-
-### Development Standards
-
-- **Subprocesses**: Always use `shell=False` to prevent command injection.
-- **Pathing**: Use `pathlib.Path` for cross-platform compatibility.
-- **Line Endings**: LF (Unix) line endings enforced for critical scripts via `.gitattributes`.
-
----
-
-Questions? Reach out on [Discord](https://discord.gg/eRsjPgMU4t). Let's build the future of AI tutoring together!
+Thank you for contributing to StudyMate! Your help is appreciated.

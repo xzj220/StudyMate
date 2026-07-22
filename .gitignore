@@ -225,6 +225,9 @@ $RECYCLE.BIN/
 
 # Local scripts
 启动 DeepTutor.bat
+start_backend.py
+backend.log
+start_service.ps1
 
 # ============================================
 # Testing and Coverage

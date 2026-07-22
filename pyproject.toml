@@ -6,9 +6,9 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "deeptutor"
+name = "studymate"
 dynamic = ["version"]
-description = "An agent-native intelligent learning companion with multi-agent collaboration and RAG"
+description = "AI-powered personalized learning assistant with intelligent tutoring and knowledge management"
 requires-python = ">=3.11"
 readme = "README.md"
 license = {text = "Apache-2.0"}
@@ -66,6 +66,7 @@ dependencies = [
 
 [project.scripts]
 deeptutor = "deeptutor_cli.main:main"
+studymate = "deeptutor_cli.main:main"
 
 [project.optional-dependencies]
 # Compatibility extra for source installs and older docs. These packages are

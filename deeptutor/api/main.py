@@ -217,7 +217,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="DeepTutor API",
+    title="StudyMate API",
     version="1.0.0",
     lifespan=lifespan,
     # Disable automatic trailing slash redirects to prevent protocol downgrade issues
@@ -306,6 +306,7 @@ app.mount(
 # Some router modules load YAML settings at import time.
 from deeptutor.api.routers import (
     agent_config,
+    analytics,
     attachments,
     auth,
     book,
@@ -432,6 +433,9 @@ app.include_router(
     tags=["attachments"],
     dependencies=_auth,
 )
+app.include_router(
+    analytics.router, prefix="/api/v1/analytics", tags=["analytics"], dependencies=_auth
+)
 
 # Unified WebSocket endpoint — auth is checked inside the handler (WebSockets
 # cannot use FastAPI dependencies in the standard way)
@@ -444,7 +448,7 @@ app.include_router(quiz_judge.router, prefix="/api/v1", tags=["quiz-judge"])
 
 @app.get("/")
 async def root():
-    return {"message": "Welcome to DeepTutor API"}
+    return {"message": "Welcome to StudyMate API"}
 
 
 if __name__ == "__main__":

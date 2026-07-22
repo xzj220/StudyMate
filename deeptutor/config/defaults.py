@@ -8,7 +8,7 @@ _project_root = get_runtime_home()
 
 # Default configuration
 DEFAULTS = {
-    "llm": {"model": "gpt-4o-mini", "provider": "openai"},
+    "llm": {"model": "deepseek-v4-flash", "provider": "openai"},
     "paths": {
         "user_data_dir": str(_project_root / "data" / "user"),
         "knowledge_bases_dir": str(_project_root / "data" / "knowledge_bases"),

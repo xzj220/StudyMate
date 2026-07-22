@@ -1,191 +1,136 @@
 <div align="center">
 
-<p align="center"><img src="assets/figs/logo/logo.png" alt="StudyMate logo" height="56" style="vertical-align: middle;">&nbsp;<img src="assets/figs/logo/banner.png" alt="StudyMate" height="48" style="vertical-align: middle;"></p>
-
-# StudyMate: AI-Powered Personalized Learning Assistant
+# StudyMate · 智能学习助手
 
 <p align="center">
-  <a href="https://studymate.ai" target="_blank"><img alt="Docs — studymate.ai" src="https://img.shields.io/badge/Docs-studymate.ai%20%E2%86%97-0A0A0A?style=for-the-badge&labelColor=F5F5F4" height="36"></a>
+  专为<strong>中考 · 高考 · 考公</strong>打造的AI学习伙伴
 </p>
 
 <p align="center">
-  <a href="README.md"><img alt="English" height="40" src="https://img.shields.io/badge/English-BCDCF7"></a>&nbsp;
-  <a href="assets/README/README_CN.md"><img alt="简体中文" height="40" src="https://img.shields.io/badge/简体中文-CDCFD4"></a>
+  <a href="#-快速开始"><b>快速开始</b></a> ·
+  <a href="#-功能介绍"><b>功能介绍</b></a> ·
+  <a href="#-技术栈"><b>技术栈</b></a> ·
+  <a href="#-常见问题"><b>常见问题</b></a>
 </p>
 
-[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/downloads/)
-[![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=next.js&logoColor=white)](https://nextjs.org/)
-[![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
-
-[Features](#-key-features) · [Get Started](#-get-started) · [Architecture](#-architecture) · [Demo](#demo) · [Contributing](#contributing)
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Next.js-16-000000?logo=next.js" alt="Next.js">
+  <img src="https://img.shields.io/badge/license-MIT-blue" alt="License">
+</p>
 
 </div>
 
 ---
 
-## Overview
+## StudyMate 是什么？
 
-StudyMate is an intelligent learning assistant platform that combines AI-powered tutoring, knowledge management, and personalized learning paths. Built with modern web technologies and multi-agent architecture, it provides a comprehensive learning experience for students of all levels.
+StudyMate 是一个面向中文学生的**本地化AI学习辅助平台**。它可以作为你的私人 tutor，帮你解答题目、整理笔记、生成练习题、管理学习资料。
 
-### Key Innovations
+你上传的讲义、真题、笔记等资料会存入本地知识库，AI 基于这些资料回答你的问题，不会超出你提供的范围。
 
-1. **Adaptive Learning Engine**: Automatically adjusts difficulty and content based on learner performance
-2. **Multi-Modal Knowledge Base**: Supports text, images, videos, and interactive content
-3. **Collaborative Learning**: Real-time study groups and peer-to-peer learning features
-4. **Progress Analytics**: Detailed insights into learning patterns and knowledge gaps
+---
 
-## Features
+## 快速开始
 
-### Core Capabilities
+### 前置要求
 
-- **AI Tutoring**: 24/7 personalized tutoring with adaptive explanations
-- **Knowledge Management**: Organize and retrieve learning materials efficiently
-- **Study Planning**: AI-generated study schedules based on goals and deadlines
-- **Performance Tracking**: Visual dashboards showing learning progress
-- **Collaborative Tools**: Group study sessions and shared notes
+- Python 3.11+
+- Node.js 20+
+- 一个兼容 OpenAI 的 API Key（如联达AI、DeepSeek 等）
 
-### Technical Highlights
-
-- **Multi-Agent Architecture**: Specialized agents for different learning tasks
-- **RAG-Enhanced Retrieval**: Accurate information retrieval from large knowledge bases
-- **Real-time Collaboration**: WebSocket-based live updates and notifications
-- **Responsive Design**: Works seamlessly on desktop and mobile devices
-
-## Architecture
-
-```
-┌─────────────────────────────────────────────────────────┐
-│                    StudyMate Platform                   │
-├─────────────────────────────────────────────────────────┤
-│  Frontend (Next.js 16 + React 19)                       │
-│  ├── Dashboard & Analytics                              │
-│  ├── Knowledge Base Interface                           │
-│  ├── AI Chat & Tutoring                                 │
-│  └── Collaborative Workspace                            │
-├─────────────────────────────────────────────────────────┤
-│  Backend (FastAPI + Python 3.11+)                       │
-│  ├── API Layer & Authentication                         │
-│  ├── Multi-Agent Orchestrator                           │
-│  ├── RAG Pipeline (LlamaIndex)                          │
-│  └── Real-time WebSocket Server                         │
-├─────────────────────────────────────────────────────────┤
-│  Data Layer                                             │
-│  ├── Vector Database (FAISS/Pinecone)                   │
-│  ├── Document Store (PostgreSQL)                        │
-│  └── Cache Layer (Redis)                                │
-└─────────────────────────────────────────────────────────┘
-```
-
-## Getting Started
-
-### Prerequisites
-
-- Python 3.11 or higher
-- Node.js 18+ (for frontend development)
-- PostgreSQL (for data storage)
-- Redis (for caching)
-
-### Installation
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/yourusername/studymate.git
-   cd studymate
-   ```
-
-2. **Set up Python environment**
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
-   pip install -e ".[dev]"
-   ```
-
-3. **Configure environment**
-   ```bash
-   cp .env.example .env
-   # Edit .env with your API keys and database settings
-   ```
-
-4. **Initialize the application**
-   ```bash
-   studymate init
-   ```
-
-5. **Start the server**
-   ```bash
-   studymate start
-   ```
-
-6. **Access the application**
-   Open http://localhost:3782 in your browser
-
-## Usage Examples
-
-### Basic Learning Session
-
-```python
-from studymate import StudyMate
-
-# Initialize the assistant
-assistant = StudyMate()
-
-# Ask a question
-response = assistant.ask("Explain quantum computing in simple terms")
-print(response)
-
-# Create a study plan
-plan = assistant.create_study_plan(
-    subject="Machine Learning",
-    duration="2 weeks",
-    daily_hours=2
-)
-```
-
-### Advanced Features
-
-```python
-# Generate practice questions
-questions = assistant.generate_questions(
-    topic="Data Structures",
-    difficulty="intermediate",
-    count=10
-)
-
-# Analyze learning progress
-analytics = assistant.get_analytics()
-print(f"Knowledge retention rate: {analytics.retention_rate}%")
-```
-
-## Contributing
-
-We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.
-
-### Development Setup
+### 安装
 
 ```bash
-# Install development dependencies
-pip install -e ".[dev]"
+# 1. 克隆项目
+git clone https://github.com/xzj220/StudyMate.git
+cd StudyMate
 
-# Run tests
-pytest tests/
+# 2. 创建虚拟环境
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+source .venv/bin/activate
 
-# Run linting
-ruff check .
+# 3. 安装依赖
+pip install -e .
+cd web && npm install --legacy-peer-deps && cd ..
+
+# 4. 初始化配置
+studymate init
+
+# 5. 启动
+studymate start
 ```
 
-## License
+打开浏览器访问 `http://localhost:3782` 即可使用。
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+---
 
-## Acknowledgments
+## 功能介绍
 
-- Built upon the foundation of modern AI research
-- Inspired by adaptive learning systems
--感谢所有贡献者和开源社区的支持
+### AI 对话
+
+支持普通问答、深度解题、知识点讲解等多种模式。AI 会基于你上传的学习资料回答问题。
+
+### 知识库
+
+上传 PDF、Word、PPT、Excel 等格式的学习资料，AI 在对话中会自动检索相关内容。
+
+支持的知识库引擎：
+- **LlamaIndex** — 基于向量检索，适合一般学习资料
+- **PageIndex** — 基于页面级检索，引用来源更精确
+- **LightRAG** — 基于知识图谱，适合关联性强的知识点
+
+### 学习空间
+
+- **笔记** — 保存和整理学习笔记
+- **错题本** — 记录错题和解析
+- **学习路径** — 制定学习计划并跟踪进度
+- **记忆系统** — AI 记录你的学习历史，个性化推荐
+
+### 其他工具
+
+- **智能写作** — 辅助撰写作文、报告等
+- **书籍生成** — 将学习资料汇编成互动电子书
+- **练习题生成** — 基于知识库自动出题
+- **可视化** — 将知识点生成图表、思维导图
+- **学习分析** — 查看学习趋势和薄弱环节
+
+---
+
+## 技术栈
+
+| 层级 | 技术 |
+|------|------|
+| 前端 | Next.js 16, React 19, TypeScript |
+| 后端 | FastAPI (Python 3.11+) |
+| 向量检索 | LlamaIndex, FAISS |
+| RAG 引擎 | LlamaIndex / GraphRAG / LightRAG |
+| AI 模型 | 兼容 OpenAI API 格式的模型 |
+| 数据库 | 本地文件系统（无需安装数据库） |
+
+---
+
+## 常见问题
+
+**Q: 需要联网吗？**
+
+启动时需要联网配置 AI 模型。后续对话中，如果关闭了联网搜索工具，AI 完全基于本地知识库回答。
+
+**Q: 能识别手写笔记吗？**
+
+支持图片上传，AI 可以识别图片中的文字内容。
+
+**Q: 数据安全吗？**
+
+所有学习资料存储在本地 `data/` 目录，不会上传到云端。API Key 也存储在本地配置文件中。
+
+**Q: 支持哪些文件格式？**
+
+PDF、Word（docx）、Excel（xlsx）、PPT（pptx）、Markdown、TXT、图片、CSV 等 116 种格式。
 
 ---
 
 <div align="center">
-  <p>Made with ❤️ by StudyMate Team</p>
-  <p>© 2026 StudyMate. All rights reserved.</p>
+  <p>StudyMate &copy; 2026</p>
 </div>

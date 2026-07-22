@@ -134,3 +134,18 @@ PDF、Word（docx）、Excel（xlsx）、PPT（pptx）、Markdown、TXT、图片
 <div align="center">
   <p>StudyMate &copy; 2026</p>
 </div>
+
+---
+
+## 项目来源
+
+本项目基于 [HKUDS/DeepTutor](https://github.com/HKUDS/DeepTutor)（ Apache-2.0 协议）进行二次开发，在保留原项目架构的基础上进行了以下改进：
+
+- 品牌本土化（DeepTutor → StudyMate）
+- 界面语言切换为中文
+- 对接国内 AI 服务商（联达AI）
+- 修复 embedding 模型配置
+- 添加学习分析模块
+- 适配国内考试场景（中考 / 高考 / 考公）
+
+原项目由香港大学数据科学实验室（HKUDS）开发，特此致谢。
